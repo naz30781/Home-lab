@@ -49,7 +49,7 @@ services:
     build: ./backend
     env_file: ./backend/.env
     environment: 
-      DATABASE_URL: postgresql+psycopg://notes:notes@192.168.122.197:5432/notes
+      DATABASE_URL: ${DATABASE_URL}
     ports: 
       - "8000:8000"
 
@@ -57,7 +57,7 @@ services:
     build:
       context: ./frontend
       args: 
-          VITE_API_URL: http://192.168.122.248:8000
+          VITE_API_URL: ${API_IP}:8000
     ports: 
       - "80:80"
 
@@ -68,11 +68,11 @@ services:
     image: postgres:16
     restart: unless-stopped
     environment:
-      POSTGRES_USER: notes
-      POSTGRES_PASSWORD: notes
-      POSTGRES_DB: notes
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     ports:
-      - "0.0.0.0:5432:5432"
+      - "${POSTGRES_PORT}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 
@@ -83,4 +83,8 @@ volumes:
 
 ## Настройка ssh для db-srv
 
-Прокидываем ssh ключ с помощью ssh-copy-id. Отключаем вход по поролю и вход из-под рута. 
+Прокидываем ssh ключ с помощью ssh-copy-id. Отключаем вход по поролю и вход из-под рута.
+
+## Исправление безопасности
+
+Меняем ip адреса вируталок, пароли и названия пользователей и бд, выносим все в .env и используем переменные в docker-compose.yml 

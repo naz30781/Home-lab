@@ -19,3 +19,14 @@ virtualization stack и управление
 
 Получение практического опыта
 работы с KVM, QEMU и libvirt.
+
+## Decision 002: app: frontend | backend
+
+### Choice
+Делим frontend и backend, запускаем на одной VM через docker compose.
+
+### Reason
+
+Гибкая архитектура
+Легкая реализация
+Необходимость изучить работу с Docker
